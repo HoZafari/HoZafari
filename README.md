@@ -8,6 +8,8 @@ I build controls for the point where an AI system turns a suggestion into an act
 
 Consider an agent asked to summarise a customer record. Reading the record and sending it to someone else require separate permissions. AgentShield explores how to enforce that distinction at the execution boundary, even when the model proposes an unexpected action.
 
+[Try the seven synthetic scenarios](https://hozafari.github.io/AgentShield/) · [Inspect the RC1 release and checksums](https://github.com/HoZafari/AgentShield/releases/tag/v0.4.0-rc.1) · [Browse milestones](https://github.com/HoZafari/AgentShield/milestones)
+
 ## Explore the security controls
 
 | Engineering question | Project |
