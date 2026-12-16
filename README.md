@@ -4,19 +4,23 @@
 
 I build controls for the point where an AI system turns a suggestion into an action. Can the agent use this tool on behalf of this user, for this tenant, right now? What evidence will an incident responder have afterwards?
 
-## Start with [AgentShield](https://github.com/HoZafari/AgentShield)
+## [AgentShield](https://github.com/HoZafari/AgentShield)
 
-Consider an agent asked to summarise a customer record. Reading the record and sending it to someone else require separate permissions. AgentShield explores how to enforce that distinction at the execution boundary, even when the model proposes an unexpected action.
+Consider an agent asked to summarise a customer record. Reading the record and sending it to someone else are different acts. AgentShield enforces that difference at the tool boundary, even after the model has been talked into something it should not do.
 
-[Try the seven synthetic scenarios](https://hozafari.github.io/AgentShield/) · [Inspect the RC1 release and checksums](https://github.com/HoZafari/AgentShield/releases/tag/v0.4.0-rc.1) · [Browse milestones](https://github.com/HoZafari/AgentShield/milestones)
+It labels every tool result with confidentiality, integrity and tenant, and checks those labels before any call that sends data out or changes something. In the bundled benchmark of 19 scripted prompt-injection attacks, a pattern filter let 14 through. Flow control let none run without a human approving that exact call, and still completed 13 of 14 ordinary tasks as intended.
 
-## Explore the security controls
+[Read the method and limits](https://github.com/HoZafari/AgentShield/blob/main/docs/FLOW_CONTROL.md) · [Try the offline browser lab](https://hozafari.github.io/AgentShield/) · [Formal models](https://github.com/HoZafari/AgentShield/tree/main/formal)
 
-| Engineering question | Project |
+## Engineering questions it covers
+
+| Question | Module |
 | --- | --- |
-| Which documents may enter the model’s context? | [RAGShield](https://github.com/HoZafari/RAGShield) — retrieval authorisation and tenant isolation |
-| Can we trust the tools an agent discovers? | [MCP-Guardian](https://github.com/HoZafari/MCP-Guardian) — manifest validation and tool provenance |
-| Which incident response actions need human approval? | [SentinelOps-AI](https://github.com/HoZafari/SentinelOps-AI) — triage and response workflows |
-| Which cloud misconfigurations should we fix first? | [CloudSentinel-AI](https://github.com/HoZafari/CloudSentinel-AI) — cloud and infrastructure-as-code assessment |
+| May this data reach this tool, given where it came from? | [`agentshield.flow`](https://github.com/HoZafari/AgentShield/tree/main/src/agentshield/flow) |
+| Is this the exact call a human approved, and has it already run? | [`agentshield.proof`](https://github.com/HoZafari/AgentShield/blob/main/src/agentshield/proof.py) |
+| Which documents may enter the model's context? | [`agentshield.rag`](https://github.com/HoZafari/AgentShield/tree/main/src/agentshield/rag) |
+| Can we trust the tools an MCP server advertises? | [`agentshield.mcp`](https://github.com/HoZafari/AgentShield/tree/main/src/agentshield/mcp) |
+| Which incident response actions need human approval? | [`agentshield.integrations.soc`](https://github.com/HoZafari/AgentShield/tree/main/src/agentshield/integrations/soc) |
+| Is this infrastructure change safe to apply? | [`agentshield.integrations.terraform`](https://github.com/HoZafari/AgentShield/tree/main/src/agentshield/integrations/terraform) |
 
-I welcome reproducible test cases using synthetic data. For sensitive findings, please follow the relevant repository’s security policy and keep details out of public issues.
+I welcome reproducible test cases using synthetic data. For sensitive findings, please follow the repository's security policy and keep details out of public issues.
