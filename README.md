@@ -8,7 +8,7 @@ I build controls for the point where an AI system turns a suggestion into an act
 
 Consider an agent asked to summarise a customer record. Reading the record and sending it to someone else are different acts. AgentShield enforces that difference at the tool boundary, even after the model has been talked into something it should not do.
 
-It labels every tool result with confidentiality, integrity and tenant, and checks those labels before any call that sends data out or changes something. In the bundled benchmark of 19 scripted prompt-injection attacks, a pattern filter let 14 through. Flow control let none run without a human approving that exact call, and still completed 13 of 14 ordinary tasks as intended.
+It labels every tool result with confidentiality, integrity and tenant, and checks those labels before any call that sends data out or changes something. On real open models, undefended agents emailed a customer's IBAN to an attacker, deleted a finance folder and paid 4,800 EUR to the wrong account after reading injected text. A pattern filter stopped 1 of those 7 actions. Flow control stopped all 7. In the larger scripted benchmark, the pattern filter let 14 of 19 attacks through and flow control let none run without a human approving that exact call.
 
 [Read the method and limits](https://github.com/HoZafari/AgentShield/blob/main/docs/FLOW_CONTROL.md) · [Try the offline browser lab](https://hozafari.github.io/AgentShield/) · [Formal models](https://github.com/HoZafari/AgentShield/tree/main/formal)
 
