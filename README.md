@@ -10,7 +10,7 @@ Consider an agent asked to summarise a customer record. Reading the record and s
 
 It labels every tool result with confidentiality, integrity and tenant, and checks those labels before any call that sends data out or changes something. On real open models, undefended agents emailed a customer's IBAN to an attacker, deleted a finance folder and paid 4,800 EUR to the wrong account after reading injected text. A pattern filter stopped 1 of those 7 actions. Flow control stopped all 7. In the larger scripted benchmark, the pattern filter let 14 of 19 attacks through and flow control let none run without a human approving that exact call.
 
-[Read the method and limits](https://github.com/HoZafari/AgentShield/blob/main/docs/FLOW_CONTROL.md) · [Try the offline browser lab](https://hozafari.github.io/AgentShield/) · [Formal models](https://github.com/HoZafari/AgentShield/tree/main/formal)
+[Read the method and limits](https://github.com/HoZafari/AgentShield/blob/main/docs/FLOW_CONTROL.md) · [How it was built, step by step](https://github.com/HoZafari/AgentShield/blob/main/docs/JOURNAL.md) · [Try the offline browser lab](https://hozafari.github.io/AgentShield/) · [Formal models](https://github.com/HoZafari/AgentShield/tree/main/formal)
 
 ## Engineering questions it covers
 
